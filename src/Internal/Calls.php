@@ -22,6 +22,8 @@ use TradersPost\Relay\Refused;
 final readonly class Calls
 {
     private const int LARGEST = 1 << 20;
+    /** A . or .. as a part of a path, also between encoded slashes, and %2e, which stands for a dot. */
+    private const string ELSEWHERE = '{%2e|(?:^|[/\\\\]|%2f|%5c)\.\.?(?:$|[/\\\\]|%2f|%5c)}i';
     private const array SENT_ON = ['Accept', 'Content-Type', 'Idempotency-Key'];
     private const array SENT_BACK = ['Content-Type', 'Retry-After', 'X-Request-Id'];
 
@@ -42,8 +44,8 @@ final readonly class Calls
         $path = $request->getUri()->getPath();
         $query = $request->getUri()->getQuery();
 
-        // In %2e there is a dot, and so a way to another path.
-        if (stripos($path, '%2e') !== false || ! array_any($this->config->allowed, static fn (Allow $one): bool => $one->matches($method, $path))) {
+        // These lead to another path, whatever the patterns of the app say.
+        if (preg_match(self::ELSEWHERE, $path) === 1 || ! array_any($this->config->allowed, static fn (Allow $one): bool => $one->matches($method, $path))) {
             throw new Refused(403, 'not_allowed_here', 'The server of this app does not pass on this call.');
         }
 

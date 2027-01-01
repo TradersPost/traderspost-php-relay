@@ -35,6 +35,20 @@ final class CallsTest extends RelayTestCase
         self::assertCount($before, $this->fake->calls);
     }
 
+    public function testNoPatternLetsACallLeadElsewhere(): void
+    {
+        $app = $this->app(more: [new Allow('POST', '/v1/connection-accounts/[^/]+/orders')]);
+        $token = $app->signIn();
+        self::assertSame(201, $app->call('POST', '/v1/connection-accounts/a..b%2Fc/orders', $token)->status);
+        $sent = count($this->fake->calls);
+
+        foreach (['..', '.', '%2E%2e', 'a%2F..', '..%2fa', 'a%5C..'] as $part) {
+            self::assertSame(403, $app->call('POST', "/v1/connection-accounts/{$part}/orders", $token)->status, $part);
+        }
+
+        self::assertCount($sent, $this->fake->calls);
+    }
+
     public function testACallOfYourOwnCanHaveAPartThatChanges(): void
     {
         $app = $this->app();
