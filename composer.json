@@ -1,0 +1,65 @@
+{
+    "name": "traderspost/relay",
+    "description": "For the server of an app on TradersPost: it signs people in, passes on the calls you allow, shares the live data and runs your own code.",
+    "type": "library",
+    "keywords": [
+        "traderspost",
+        "trading",
+        "api",
+        "websocket",
+        "amphp"
+    ],
+    "homepage": "https://docs.traderspost.io",
+    "license": "Apache-2.0",
+    "support": {
+        "issues": "https://github.com/TradersPost/traderspost-php-relay/issues",
+        "docs": "https://docs.traderspost.io"
+    },
+    "require": {
+        "php": ">=8.4",
+        "ext-openssl": "*",
+        "amphp/amp": "^3.1",
+        "amphp/http": "^2.1",
+        "amphp/http-client": "^5.3",
+        "amphp/http-client-psr7": "^1.1",
+        "amphp/http-server": "^3.4",
+        "amphp/socket": "^2.3",
+        "amphp/sync": "^2.3",
+        "amphp/websocket": "^2.0",
+        "amphp/websocket-client": "^2.0",
+        "amphp/websocket-server": "^4.0",
+        "guzzlehttp/psr7": "^2.7",
+        "psr/log": "^3.0",
+        "revolt/event-loop": "^1.0",
+        "traderspost/sdk": "^0.7"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5"
+    },
+    "suggest": {
+        "ext-ev": "For a real server: PHP alone holds about 1000 connections in one process. ext-uv and ext-event do it too.",
+        "ext-pcntl": "Lets Relay::listen() stop in order, so that another process goes on with your own code at once.",
+        "amphp/postgres": "For a Store in PostgreSQL that does not block."
+    },
+    "autoload": {
+        "psr-4": {
+            "TradersPost\\Relay\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "TradersPost\\Relay\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "check": [
+            "phpstan analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
