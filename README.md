@@ -8,7 +8,7 @@ You need PHP 8.4 or newer and [Composer](https://getcomposer.org). The package i
 
 ```bash
 composer config repositories.traderspost-relay vcs https://github.com/TradersPost/traderspost-php-relay
-composer require traderspost/relay:dev-main
+composer require traderspost/relay:^0.1
 ```
 
 [`example/server.php`](example/server.php) is a whole server.
